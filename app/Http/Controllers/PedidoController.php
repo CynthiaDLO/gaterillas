@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Models\Pedido;
+use App\Models\Sucursal;
+use Illuminate\Http\Request;
+
+class PedidoController extends Controller
+{
+    public function index(Request $request)
+    {
+        $q = Pedido::with(['user', 'sucursalRel'])->latest();
+
+        if ($request->filled('estado')) $q->where('estado', $request->estado);
+        if ($request->filled('prioridad')) $q->where('prioridad', $request->prioridad);
+        if ($request->filled('metodo_pago')) $q->where('metodo_pago', $request->metodo_pago);
+        if ($request->filled('sucursal_id')) $q->where('sucursal_id', $request->sucursal_id);
+
+        if ($request->filled('desde') && $request->filled('hasta')) {
+            $q->whereBetween('created_at', [$request->desde . ' 00:00:00', $request->hasta . ' 23:59:59']);
+        }
+
+        if ($request->filled('buscar')) {
+            $buscar = $request->buscar;
+            $q->whereHas(
+                'user',
+                fn($u) =>
+                $u->where('name', 'like', "%$buscar%")->orWhere('email', 'like', "%$buscar%")
+            )->orWhere('id', $buscar);
+        }
+
+        $pedidos = $q->paginate(15)->withQueryString();
+        $sucursales = Sucursal::where('activo', 1)->orderBy('nombre')->get();
+
+        return view('administrador.pedidos.index', compact('pedidos', 'sucursales'));
+    }
+
+    public function edit(Pedido $pedido)
+    {
+        $pedido->load(['user', 'items', 'sucursalRel']);
+        $sucursales = Sucursal::where('activo', 1)->orderBy('nombre')->get();
+
+        return view('administrador.pedidos.edit', compact('pedido', 'sucursales'));
+    }
+
+    public function update(Request $request, Pedido $pedido)
+    {
+        $data = $request->validate([
+            'estado' => ['required', 'string', 'max:40'],
+            'prioridad' => ['required', 'in:baja,normal,alta'],
+            'tiempo_estimado_min' => ['nullable', 'integer', 'min:0', 'max:999'],
+            'metodo_pago' => ['nullable', 'string', 'max:40'],
+            'sucursal_id' => ['nullable', 'exists:sucursales,id'],
+            'telefono' => ['nullable', 'string', 'max:30'],
+            'direccion' => ['nullable', 'string', 'max:255'],
+            'propina' => ['nullable', 'numeric', 'min:0', 'max:99999'],
+            'notas_internas' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        // snapshot sucursal texto (por historial)
+        if (!empty($data['sucursal_id'])) {
+            $s = \App\Models\Sucursal::find($data['sucursal_id']);
+            $data['sucursal'] = $s?->nombre; // mantiene tu columna “sucursal” actualizada
+        }
+
+        if ($data['estado'] === 'completado' && !$pedido->completado_en) {
+            $data['completado_en'] = now();
+        }
+
+        $pedido->update($data);
+
+        return redirect()->route('admin.pedidos.edit', $pedido)->with('ok', 'Pedido actualizado.');
+    }
+}
