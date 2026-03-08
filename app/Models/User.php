@@ -53,4 +53,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(\App\Models\Pedido::class);
     }
+
+    public function paymentMethods()
+    {
+        return $this->hasMany(\App\Models\PaymentMethod::class);
+    }
+
+    public function defaultPaymentMethod()
+    {
+        return $this->hasOne(\App\Models\PaymentMethod::class)->where('is_default', true);
+    }
 }

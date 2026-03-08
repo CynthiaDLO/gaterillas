@@ -1,4 +1,4 @@
-@extends('administrador.layouts.app')
+@extends('layouts.panel')
 
 @section('title','Reportes / Métricas')
 

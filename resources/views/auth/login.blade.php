@@ -10,7 +10,7 @@
             <div class="h-100 rounded-4 overflow-hidden shadow-sm"
                 style="min-height:520px;background:
             linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
-            url('{{ asset('img/login-hero.jpg') }}') center/cover no-repeat;">
+            url('{{ asset('img/band.jpeg') }}') center/cover no-repeat;">
                 <div class="h-100 d-flex align-items-end p-4 text-white">
                     <div>
                         <div class="badge rounded-pill text-bg-light text-dark px-3 py-2 mb-2">Gaterillas</div>
@@ -26,7 +26,7 @@
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4 p-lg-5">
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <img src="{{ asset('img/logo.png') }}" alt="Gaterillas" style="width:44px;height:44px;" class="rounded-circle">
+                        <img src="{{ asset('img/icono.png') }}" alt="Gaterillas" style="width:44px;height:44px;" class="rounded-circle">
                         <div>
                             <div class="text-uppercase small text-muted">Acceso</div>
                             <h1 class="h4 mb-0" style="font-weight:900;">Iniciar sesión</h1>

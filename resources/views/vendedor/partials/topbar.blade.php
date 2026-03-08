@@ -4,8 +4,8 @@
             <button class="btn btn-outline-light d-lg-none rounded-pill"
                 type="button"
                 data-bs-toggle="offcanvas"
-                data-bs-target="#vendedorSidebar"
-                aria-controls="vendedorSidebar">
+                data-bs-target="#adminSidebar"
+                aria-controls="adminSidebar">
                 <i class="bi bi-list"></i>
             </button>
 
@@ -20,7 +20,6 @@
             <span class="badge rounded-pill text-bg-light d-none d-md-inline">
                 {{ auth()->user()->name ?? 'Vendedor' }}
             </span>
-
             <form method="POST" action="{{ route('logout') }}" class="d-none d-lg-inline">
                 @csrf
                 <button class="btn rounded-pill text-white" style="background:#c51f2a;border-color:#c51f2a;">

@@ -37,15 +37,16 @@ class LoginController extends Controller
                     : 'Tu cuenta fue rechazada.'
             ]);
         }
+        // Redirección por rol
+        $redirect = route('public.index');
 
-        // ✅ Redirección por rol (rutas reales)
         if (method_exists($user, 'hasRole')) {
-            if ($user->hasRole('administrador')) return redirect()->route('admin.dashboard');
-            if ($user->hasRole('vendedor'))      return redirect()->route('vendedor.dashboard');
-            if ($user->hasRole('cliente'))       return redirect()->route('public.index');
+            if ($user->hasRole('administrador')) $redirect = route('admin.dashboard');
+            elseif ($user->hasRole('vendedor'))  $redirect = route('vendedor.dashboard');
+            elseif ($user->hasRole('cliente'))   $redirect = route('cliente.inicio');
         }
 
-        return redirect()->route('public.index');
+        return redirect()->to($redirect);
     }
 
     public function logout(Request $request)
@@ -55,6 +56,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('public.index');
+        return redirect()->route('cliente.inicio');
     }
 }

@@ -39,7 +39,15 @@
                     </span>
                 </button>
 
+                @php
+                $u = auth()->user();
+                $isCliente = $u?->hasRole('cliente');
+                $isVendedor = $u?->hasRole('vendedor');
+                $isAdmin = $u?->hasRole('administrador');
+                @endphp
+
                 @guest
+                {{-- Si NO hay sesión, icono manda a login --}}
                 <a class="btn btn-outline-light rounded-pill" href="{{ route('login') }}" title="Iniciar sesión">
                     <i class="bi bi-person"></i>
                 </a>
@@ -61,9 +69,28 @@
 
                         <hr class="my-2">
 
+                        {{-- Ir al resumen / historial / estadisticas desde el dropdown --}}
+                        <a class="dropdown-item" href="{{ route('cliente.historial') }}">
+                            <i class="bi bi-clock-history me-2"></i> Historial de compras
+                        </a>
+
+                        <a class="dropdown-item" href="{{ route('cliente.estadisticas') }}">
+                            <i class="bi bi-bar-chart-line me-2"></i> Estadísticas
+                        </a>
+
                         <a class="dropdown-item" href="{{ route('cliente.pedidos.index') }}">
                             <i class="bi bi-receipt me-2"></i> Mis pedidos
                         </a>
+
+                        <a class="dropdown-item" href="{{ route('cliente.pagos.index') }}">
+                            <i class="bi bi-credit-card me-2"></i> Métodos de pago
+                        </a>
+
+                        <a class="dropdown-item" href="{{ route('cliente.cuenta') }}">
+                            <i class="bi bi-gear me-2"></i> Ajustes / Datos
+                        </a>
+
+                        <hr class="my-2">
 
                         <form method="POST" action="{{ route('logout') }}" class="mt-2">
                             @csrf
@@ -114,6 +141,32 @@
             @guest
             <a href="{{ route('login') }}" class="list-group-item list-group-item-action">Iniciar sesión</a>
             @endguest
+
+            @auth
+            @php
+            $u = auth()->user();
+            @endphp
+
+            @if($u->hasRole('cliente'))
+            <a href="{{ route('cliente.inicio') }}" class="list-group-item list-group-item-action">Panel Cliente</a>
+            <a href="{{ route('cliente.pedidos.index') }}" class="list-group-item list-group-item-action">Mis pedidos</a>
+            <a href="{{ route('cliente.pagos.index') }}" class="list-group-item list-group-item-action">Métodos de pago</a>
+            <a href="{{ route('cliente.cuenta') }}" class="list-group-item list-group-item-action">Ajustes / Datos</a>
+            @elseif($u->hasRole('vendedor'))
+            <a href="{{ route('vendedor.dashboard') }}" class="list-group-item list-group-item-action">Panel Vendedor</a>
+            <a href="{{ route('vendedor.cuenta') }}" class="list-group-item list-group-item-action">Ajustes / Datos</a>
+            @elseif($u->hasRole('administrador'))
+            <a href="{{ route('admin.dashboard') }}" class="list-group-item list-group-item-action">Panel Admin</a>
+            <a href="{{ route('admin.cuenta') }}" class="list-group-item list-group-item-action">Ajustes / Datos</a>
+            @endif
+
+            <form method="POST" action="{{ route('logout') }}" class="mt-2">
+                @csrf
+                <button type="submit" class="list-group-item list-group-item-action text-danger">
+                    Cerrar sesión
+                </button>
+            </form>
+            @endauth
         </div>
     </div>
 </div>

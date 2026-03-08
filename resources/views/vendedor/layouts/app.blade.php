@@ -9,6 +9,8 @@
     {{-- Bootstrap + Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    @stack('scripts')
 
     @stack('head')
 </head>
@@ -21,7 +23,7 @@
     <div class="container-fluid">
         <div class="row g-0">
 
-            {{-- Sidebar desktop --}}
+            {{-- Sidebar (desktop) --}}
             <aside class="col-lg-2 d-none d-lg-block bg-white border-end" style="min-height: calc(100vh - 72px);">
                 @include('vendedor.partials.sidebar', ['mode' => 'desktop'])
             </aside>
@@ -61,12 +63,11 @@
     </div>
 
     {{-- Sidebar offcanvas (mobile/tablet) --}}
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="vendedorSidebar" aria-labelledby="vendedorSidebarLabel">
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
         <div class="offcanvas-header border-bottom">
-            <h5 class="offcanvas-title" id="vendedorSidebarLabel" style="font-weight:900;">
-                <img src="{{ asset('img/logo.png') }}" onerror="this.style.display='none'"
-                    class="me-2" style="width:28px;height:28px;border-radius:999px;">
-                Panel Vendedor
+            <h5 class="offcanvas-title" id="adminSidebarLabel" style="font-weight:900;">
+                <img src="{{ asset('img/logo.png') }}" onerror="this.style.display='none'" class="me-2" style="width:28px;height:28px;border-radius:999px;">
+                Panel Admin
             </h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
@@ -76,6 +77,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {{-- Chart.js para gráficas --}}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
     @stack('scripts')
 </body>
 

@@ -1,7 +1,5 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProductoController;
 use App\Http\Controllers\Admin\UserApprovalController;
@@ -10,12 +8,13 @@ use App\Http\Controllers\Admin\ReporteController;
 use App\Http\Controllers\Admin\AdminUsuariosController;
 use App\Http\Controllers\Admin\PedidoAdminController;
 use App\Http\Controllers\Admin\MiCuentaController;
+use App\Http\Controllers\Admin\ProveedorAdminController;
 
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'active', 'role:administrador'])
     ->group(function () {
-        Route::get('/reportes', [ReporteController::class, 'index'])->name('admin.reportes');
+        Route::get('/reportes', [ReporteController::class, 'index'])->name('reportes');
 
         Route::get('/pedidos', [PedidoAdminController::class, 'index'])->name('pedidos.index');
         Route::get('/pedidos/{pedido}/edit', [PedidoAdminController::class, 'edit'])->name('pedidos.edit');
@@ -34,6 +33,17 @@ Route::prefix('admin')
         Route::get('/solicitudes', [UserApprovalController::class, 'index'])->name('solicitudes.index');
         Route::post('/solicitudes/{user}/aprobar', [UserApprovalController::class, 'approve'])->name('solicitudes.approve');
         Route::post('/solicitudes/{user}/rechazar', [UserApprovalController::class, 'reject'])->name('solicitudes.reject');
+
+        Route::get('/proveedores', [ProveedorAdminController::class, 'index'])->name('proveedores.index');
+
+        Route::post('/proveedores', [ProveedorAdminController::class, 'storeProveedor'])->name('proveedores.store');
+        Route::put('/proveedores/{proveedor}', [ProveedorAdminController::class, 'updateProveedor'])->name('proveedores.update');
+        Route::delete('/proveedores/{proveedor}', [ProveedorAdminController::class, 'destroyProveedor'])->name('proveedores.destroy');
+
+        Route::post('/materias-primas', [ProveedorAdminController::class, 'storeMateria'])->name('materias.store');
+        Route::put('/materias-primas/{mp}', [ProveedorAdminController::class, 'updateMateria'])->name('materias.update');
+        Route::post('/materias-primas/{mp}/pedir', [ProveedorAdminController::class, 'pedir'])->name('materias.pedir');
+        Route::post('/materias-primas/auto-asignar', [ProveedorAdminController::class, 'autoAsignar'])->name('materias.autoAsignar');
     });
 
 Route::middleware(['auth', 'active', 'role:administrador'])

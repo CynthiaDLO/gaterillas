@@ -24,7 +24,7 @@ Route::name('public.')->group(function () {
     Route::view('/sucursales', 'cliente.sucursales')->name('sucursales');
     Route::view('/facturacion', 'cliente.facturacion')->name('facturacion');
 
-    Route::get('/menu', [MenuController::class, 'index'])->name('public.menu');
+    Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 
     Route::get('/cart', [CartController::class, 'get'])->name('cart.get');
     Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
@@ -39,9 +39,15 @@ Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink
 Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
 
+Route::get('/login', [LoginController::class, 'show'])
+    ->middleware('guest')
+    ->name('login');
+
+Route::post('/login', [LoginController::class, 'login'])
+    ->middleware('guest')
+    ->name('login.post');
+
 // Auth
-Route::get('/login', [LoginController::class, 'show'])->name('login');
-Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/register', [RegisterController::class, 'show'])->name('register');

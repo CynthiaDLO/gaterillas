@@ -62,6 +62,16 @@ $isActive = fn($name) => request()->routeIs($name) ? 'active' : '';
             <span class="fw-semibold"><i class="bi bi-person-check me-2"></i>Aceptar usuarios</span>
             <span class="badge rounded-pill text-bg-danger">Pendientes</span>
         </a>
+        <a href="{{ route('admin.proveedores.index') }}"
+            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2 {{ $isActive('admin.proveedores.index') }}"
+            style="border:1px solid #eee;">
+
+            <span class="fw-semibold">
+                <i class="bi bi-box-seam me-2"></i>Inventario y proveedores
+            </span>
+
+            <i class="bi bi-chevron-right text-muted"></i>
+        </a>
 
         <div class="mt-2 mb-2 text-uppercase small text-muted" style="letter-spacing:.12em;">
             Mi cuenta

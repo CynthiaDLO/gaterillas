@@ -8,46 +8,37 @@ $isActive = fn($name) => request()->routeIs($name) ? 'active' : '';
             class="rounded-circle" style="width:48px;height:48px;object-fit:cover;">
         <div>
             <div class="text-uppercase" style="font-weight:900;">Vendedor</div>
-            <div class="text-muted small">Panel de ventas y clientes</div>
+            <div class="text-muted small">Panel interno</div>
         </div>
     </div>
 
     <div class="list-group list-group-flush">
 
-        {{-- Dashboard (único funcional) --}}
-        <a href="{{ route('vendedor.clientes.index') }}"
+        <a href="{{ route('vendedor.dashboard') }}"
             class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2 {{ $isActive('vendedor.dashboard') }}"
             style="border:1px solid #eee;">
-            <span class="fw-semibold"><i class="bi bi-speedometer2 me-2"></i>Inicio</span>
+            <span class="fw-semibold"><i class="bi bi-speedometer2 me-2"></i>Panel / Resumen</span>
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
 
-        {{-- NO funcional (placeholders) --}}
-        <a href="#"
-            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2"
+        <a href="{{ route('vendedor.mensajes.index') }}"
+            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2 {{ $isActive('vendedor.productos.index') }}"
             style="border:1px solid #eee;">
-            <span class="fw-semibold"><i class="bi bi-people me-2"></i>Clientes</span>
+            <span class="fw-semibold"><i class="bi bi-bag-check me-2"></i>Bitacora</span>
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
 
-        <a href="#"
-            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2"
+        <a href="{{ route('vendedor.reportes.index') }}"
+            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2 {{ $isActive('vendedor.reportes.index') }}"
             style="border:1px solid #eee;">
-            <span class="fw-semibold"><i class="bi bi-chat-dots me-2"></i>Promociones</span>
+            <span class="fw-semibold"><i class="bi bi-bar-chart-line me-2"></i>Reportes / Métricas</span>
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
 
-        <a href="#"
-            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2"
+        <a href="{{ route('vendedor.usuarios.index') }}"
+            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2 {{ $isActive('vendedor.usuarios.index') }}"
             style="border:1px solid #eee;">
-            <span class="fw-semibold"><i class="bi bi-receipt me-2"></i>Pedidos</span>
-            <i class="bi bi-chevron-right text-muted"></i>
-        </a>
-
-        <a href="#"
-            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2"
-            style="border:1px solid #eee;">
-            <span class="fw-semibold"><i class="bi bi-bag-check me-2"></i>Productos (solo lectura)</span>
+            <span class="fw-semibold"><i class="bi bi-people me-2"></i>Usuarios</span>
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
 
@@ -55,10 +46,10 @@ $isActive = fn($name) => request()->routeIs($name) ? 'active' : '';
             Mi cuenta
         </div>
 
-        <a href="#"
-            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2"
+        <a href="{{ route('vendedor.cuenta') }}"
+            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between rounded-4 mb-2 {{ $isActive('vendedor.cuenta.edit') }}"
             style="border:1px solid #eee;">
-            <span class="fw-semibold"><i class="bi bi-gear me-2"></i>Ajustes</span>
+            <span class="fw-semibold"><i class="bi bi-gear me-2"></i>Ajustes / Datos</span>
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
 
